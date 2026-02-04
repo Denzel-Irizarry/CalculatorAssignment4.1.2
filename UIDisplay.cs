@@ -4,12 +4,20 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Threading.Channels;
 using System.Windows.Forms;
 
 namespace CalculatorAssignment4._1._2
 {
+    
     public partial class UIDisplay : UserControl
     {
+        public UIDisplay()
+        {
+            InitializeComponent();
+        }
+
+        public event EventHandler<string>? InputChanged;
         //controls for display
         public void SetInput(string text)
         {
@@ -25,11 +33,6 @@ namespace CalculatorAssignment4._1._2
             InputUI.Text = text;
         }
 
-        public UIDisplay()
-        {
-            InitializeComponent();
-        }
-
         private void InputUI_KeyPress(object sender, KeyPressEventArgs e)
         {
             char c = e.KeyChar;
@@ -38,14 +41,18 @@ namespace CalculatorAssignment4._1._2
             bool isDigit = char.IsDigit(c);
             bool isDecimal = c == '.';
             bool isOperator = c == '+' || c == '=' || c == '*' || c == '/' || c == 'x' || c == '÷';
-            
+
             //this will handle the back space and arrows for moving ??maybe
             bool isControl = char.IsControl(c);
 
-            if(!isDigit && !isDecimal && !isOperator && !isControl)
+            if (!isDigit && !isDecimal && !isOperator && !isControl)
                 e.Handled = true;
         }
 
+        private void InputUI_TextChanged(object sender, EventArgs e)
+        {
+            InputChanged?.Invoke(this, InputUI.Text);
+        }
 
     }
 }

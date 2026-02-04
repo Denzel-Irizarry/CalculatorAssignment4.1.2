@@ -111,6 +111,7 @@
             btnEqual.TabIndex = 23;
             btnEqual.Text = "=";
             btnEqual.UseVisualStyleBackColor = true;
+            btnEqual.Click += btnEqual_Click;
             // 
             // btnDecimal
             // 
@@ -293,6 +294,7 @@
             btnSquareRoot.TabIndex = 7;
             btnSquareRoot.Text = "√";
             btnSquareRoot.UseVisualStyleBackColor = true;
+            btnSquareRoot.Click += btnSquareRoot_Click;
             // 
             // btnXSquared
             // 
@@ -304,6 +306,7 @@
             btnXSquared.TabIndex = 6;
             btnXSquared.Text = "x^2";
             btnXSquared.UseVisualStyleBackColor = true;
+            btnXSquared.Click += btnXSquared_Click;
             // 
             // btnReciprocal
             // 
@@ -315,6 +318,7 @@
             btnReciprocal.TabIndex = 5;
             btnReciprocal.Text = "1/X";
             btnReciprocal.UseVisualStyleBackColor = true;
+            btnReciprocal.Click += btnReciprocal_Click;
             // 
             // btnBackSpace
             // 

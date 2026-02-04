@@ -93,7 +93,8 @@
             toolHamburgerNav.Name = "toolHamburgerNav";
             toolHamburgerNav.Size = new Size(200, 436);
             toolHamburgerNav.TabIndex = 2;
-            toolHamburgerNav.Text = "toolStrip1";
+            toolHamburgerNav.Text = "Navigation Menu";
+            toolHamburgerNav.Visible = false;
             // 
             // lblCalculatorNav
             // 

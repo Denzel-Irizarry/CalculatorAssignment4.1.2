@@ -43,6 +43,7 @@
             InputUI.Size = new Size(514, 33);
             InputUI.TabIndex = 0;
             InputUI.TextAlign = HorizontalAlignment.Right;
+            InputUI.TextChanged += InputUI_TextChanged;
             InputUI.KeyPress += InputUI_KeyPress;
             // 
             // DisplayUI

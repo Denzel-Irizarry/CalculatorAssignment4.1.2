@@ -20,8 +20,11 @@ namespace CalculatorAssignment4._1._2
             //pass the instantiated variables to the method
             LoadMode(standardCalc);
             LoadModeUI(display);
-
+            
+            //these are for listening to changes 
             standardCalc.InputChanged += (_, text) => display.SetInput(text);
+            standardCalc.ExpressionChanged += (_, text) => display.SetExpression(text);
+            display.InputChanged += (_, text) => standardCalc.SetTypedInput(text);
         }
         private void LoadModeUI(UserControl diplayUI)
         {
@@ -59,7 +62,7 @@ namespace CalculatorAssignment4._1._2
 
         private void btnCalculator_Click(object sender, EventArgs e)
         {
-            LoadMode(new StandardCalcControl());
+            LoadMode(standardCalc);
         }
 
     }
