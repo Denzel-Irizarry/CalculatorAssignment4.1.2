@@ -11,18 +11,18 @@ using System.Windows.Forms;
 namespace CalculatorAssignment4._1._2
 {
 
-    public partial class StandardCalcControl : UserControl
+    public partial class StandardCalcControl : CalculatorControls
     {
         //allows to use prebuild operations from MathClass 
         MathClass mathCalc = new MathClass();
 
         //stack to keep user input
         Stack<double> standardMath = new Stack<double>();
-        Stack<string> standardMathStrings = new Stack<string>();
+        Stack<string> Operands = new Stack<string>();
 
-        //Default values for UI Display
-        private string currentInput = "0";
-        private string currentExpression = "";
+        //String builder for UI Display
+        private StringBuilder currentInput = new StringBuilder("0");
+        private StringBuilder currentExpression = new StringBuilder("");
 
         public StandardCalcControl()
         {
@@ -30,31 +30,8 @@ namespace CalculatorAssignment4._1._2
 
             //loads the joint button control
             DigitButton();
-
         }
 
-        //this will take user input as events
-        public event EventHandler<string>? InputChanged;
-        public event EventHandler<string>? ExpressionChanged;
-        public event EventHandler<string>? ResultComputed;
-
-        //will fire to form 1 to change current input
-        private void RaiseInputChanged(string text)
-        {
-            InputChanged?.Invoke(this, text);
-        }
-
-        //will send to form 1 to change Expression
-        private void RaiseExpressionChanged(string text)
-        {
-            ExpressionChanged?.Invoke(this, text);
-        }
-
-        //will send to form 1 to change result
-        private void RaiseResultComputed(string text)
-        {
-            ResultComputed?.Invoke(this, text);
-        }
 
         //connect all buttons together if a btn is click it is sent to digitbtn
         private void DigitButton()
@@ -68,7 +45,7 @@ namespace CalculatorAssignment4._1._2
             btnSix.Click += DigitBtn_Click;
             btnSeven.Click += DigitBtn_Click;
             btnEight.Click += DigitBtn_Click;
-            btn9.Click += DigitBtn_Click;
+            btnNine.Click += DigitBtn_Click;
         }
 
         //shared click and casting from btn to txt...maybe better way?
@@ -84,35 +61,35 @@ namespace CalculatorAssignment4._1._2
         //method to keep integers together as one string from mouse click
         private void AppendDigits(string digits)
         {
-            //checks if empty 
-            if (currentInput == "0")
-                currentInput = digits;
-            else
-                currentInput += digits;
+            if (currentInput.Length == 1 && currentInput[0] == '0')
+                currentInput.Clear();
 
+            currentInput.Append(digits);
             //send to form1
-            RaiseInputChanged(currentInput);
+            RaiseInputChanged(currentInput.ToString());
         }
 
         private void CtnClear_Click(object sender, EventArgs e)
         {
             //changes any previous values to zero 
-            currentInput = "0";
+            currentInput.Clear();
+            currentInput.Append("0");
 
             //change top of UI to empty
-            currentExpression = string.Empty;
+            currentExpression.Clear();
 
             //sends new variables to form1 UI
-            RaiseInputChanged(currentInput);
-            RaiseExpressionChanged(currentExpression);
+            RaiseInputChanged(currentInput.ToString());
+            RaiseExpressionChanged(currentExpression.ToString());
         }
         private void btnClearEvent_Click(object sender, EventArgs e)
         {
             //changes any previous values to zero 
-            currentInput = "0";
+            currentInput.Clear();
+            currentInput.Append("0");
 
             //sends new variables to form1 UI
-            RaiseInputChanged(currentInput);
+            RaiseInputChanged(currentInput.ToString());
         }
 
         private void btnBackSpace_Click(object sender, EventArgs e)
@@ -120,18 +97,75 @@ namespace CalculatorAssignment4._1._2
             //get length of input
             int currentLength = currentInput.Length;
 
-            //validate if you can remove length
+            //remove the last integer added to the input
             if (currentLength > 1)
-                currentInput = currentInput.Substring(0, currentLength - 1);
+                currentInput.Remove(currentLength - 1, 1);
             else
-                currentInput = "0";
+            {
+                currentInput.Clear();
+                currentInput.Append("0");
+            }
 
             //send to form 1
-            RaiseInputChanged(currentInput);
+            RaiseInputChanged(currentInput.ToString());
         }
-        
 
-       
+        private void btnDecimal_Click(object sender, EventArgs e)
+        {
+            //validation if a decimal is already in the string wont add
+            if (currentInput.ToString().Contains("."))
+                return;
+
+            //adds decimal
+            currentInput.Append(".");
+            RaiseInputChanged(currentInput.ToString());
+        }
+
+        private void btnPosNeg_Click(object sender, EventArgs e)
+        {
+            if (currentInput[0] == '0')
+                return;
+            else if (currentInput[0] == '-')
+                currentInput.Remove(0, 1);
+            else
+                currentInput.Insert(0, '-');
+
+            RaiseInputChanged(currentInput.ToString());
+        }
+
+        private void btnDivision_Click(object sender, EventArgs e)
+        {
+            currentInput.Append('/');
+            RaiseInputChanged(currentInput.ToString());
+        }
+
+        private void btnMultiply_Click(object sender, EventArgs e)
+        {
+            currentInput.Append('*');
+            RaiseInputChanged(currentInput.ToString());
+        }
+
+        private void btnMinus_Click(object sender, EventArgs e)
+        {
+            currentInput.Append("-");
+            RaiseInputChanged(currentInput.ToString());
+        }
+
+        private void btnPlus_Click(object sender, EventArgs e)
+        {
+            currentInput.Append("+");
+            RaiseInputChanged(currentInput.ToString());
+        }
+
+        private void btnPercentage_Click(object sender, EventArgs e)
+        {
+           ////////////////////////need to verify expressions first
+            
+            
+        } 
+
+  
+
     }
 
 }

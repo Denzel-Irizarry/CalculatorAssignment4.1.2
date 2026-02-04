@@ -41,10 +41,10 @@
             btnFive = new Button();
             btnFour = new Button();
             btnMultiply = new Button();
-            btn9 = new Button();
+            btnNine = new Button();
             btnEight = new Button();
             btnSeven = new Button();
-            button9 = new Button();
+            btnDivision = new Button();
             btnSquareRoot = new Button();
             btnXSquared = new Button();
             btnReciprocal = new Button();
@@ -75,10 +75,10 @@
             tableLayoutPanel1.Controls.Add(btnFive, 1, 3);
             tableLayoutPanel1.Controls.Add(btnFour, 0, 3);
             tableLayoutPanel1.Controls.Add(btnMultiply, 3, 2);
-            tableLayoutPanel1.Controls.Add(btn9, 2, 2);
+            tableLayoutPanel1.Controls.Add(btnNine, 2, 2);
             tableLayoutPanel1.Controls.Add(btnEight, 1, 2);
             tableLayoutPanel1.Controls.Add(btnSeven, 0, 2);
-            tableLayoutPanel1.Controls.Add(button9, 3, 1);
+            tableLayoutPanel1.Controls.Add(btnDivision, 3, 1);
             tableLayoutPanel1.Controls.Add(btnSquareRoot, 2, 1);
             tableLayoutPanel1.Controls.Add(btnXSquared, 1, 1);
             tableLayoutPanel1.Controls.Add(btnReciprocal, 0, 1);
@@ -123,6 +123,7 @@
             btnDecimal.TabIndex = 22;
             btnDecimal.Text = ".";
             btnDecimal.UseVisualStyleBackColor = true;
+            btnDecimal.Click += btnDecimal_Click;
             // 
             // btnZero
             // 
@@ -145,6 +146,7 @@
             btnPlus.TabIndex = 20;
             btnPlus.Text = "+";
             btnPlus.UseVisualStyleBackColor = true;
+            btnPlus.Click += btnPlus_Click;
             // 
             // btnThree
             // 
@@ -189,6 +191,7 @@
             btnMinus.TabIndex = 16;
             btnMinus.Text = "-";
             btnMinus.UseVisualStyleBackColor = true;
+            btnMinus.Click += btnMinus_Click;
             // 
             // btnSix
             // 
@@ -233,17 +236,18 @@
             btnMultiply.TabIndex = 12;
             btnMultiply.Text = "X";
             btnMultiply.UseVisualStyleBackColor = true;
+            btnMultiply.Click += btnMultiply_Click;
             // 
-            // btn9
+            // btnNine
             // 
-            btn9.Dock = DockStyle.Fill;
-            btn9.Location = new Point(276, 109);
-            btn9.Margin = new Padding(5);
-            btn9.Name = "btn9";
-            btn9.Size = new Size(126, 42);
-            btn9.TabIndex = 11;
-            btn9.Text = "9";
-            btn9.UseVisualStyleBackColor = true;
+            btnNine.Dock = DockStyle.Fill;
+            btnNine.Location = new Point(276, 109);
+            btnNine.Margin = new Padding(5);
+            btnNine.Name = "btnNine";
+            btnNine.Size = new Size(126, 42);
+            btnNine.TabIndex = 11;
+            btnNine.Text = "9";
+            btnNine.UseVisualStyleBackColor = true;
             // 
             // btnEight
             // 
@@ -267,16 +271,17 @@
             btnSeven.Text = "7";
             btnSeven.UseVisualStyleBackColor = true;
             // 
-            // button9
+            // btnDivision
             // 
-            button9.Dock = DockStyle.Fill;
-            button9.Location = new Point(412, 57);
-            button9.Margin = new Padding(5);
-            button9.Name = "button9";
-            button9.Size = new Size(128, 42);
-            button9.TabIndex = 8;
-            button9.Text = "÷";
-            button9.UseVisualStyleBackColor = true;
+            btnDivision.Dock = DockStyle.Fill;
+            btnDivision.Location = new Point(412, 57);
+            btnDivision.Margin = new Padding(5);
+            btnDivision.Name = "btnDivision";
+            btnDivision.Size = new Size(128, 42);
+            btnDivision.TabIndex = 8;
+            btnDivision.Text = "÷";
+            btnDivision.UseVisualStyleBackColor = true;
+            btnDivision.Click += btnDivision_Click;
             // 
             // btnSquareRoot
             // 
@@ -357,6 +362,7 @@
             btnPercentage.TabIndex = 1;
             btnPercentage.Text = "%";
             btnPercentage.UseVisualStyleBackColor = true;
+            btnPercentage.Click += btnPercentage_Click;
             // 
             // btnPosNeg
             // 
@@ -368,6 +374,7 @@
             btnPosNeg.TabIndex = 0;
             btnPosNeg.Text = "+/-";
             btnPosNeg.UseVisualStyleBackColor = true;
+            btnPosNeg.Click += btnPosNeg_Click;
             // 
             // StandardCalcControl
             // 
@@ -398,10 +405,10 @@
         private Button btnFive;
         private Button btnFour;
         private Button btnMultiply;
-        private Button btn9;
+        private Button btnNine;
         private Button btnEight;
         private Button btnSeven;
-        private Button button9;
+        private Button btnDivision;
         private Button btnSquareRoot;
         private Button btnXSquared;
         private Button btnReciprocal;

@@ -11,9 +11,9 @@ namespace CalculatorAssignment4._1._2
     public partial class UIDisplay : UserControl
     {
         //controls for display
-        public void SetInput(string text) 
+        public void SetInput(string text)
         {
-            InputUI.Text = text; 
+            InputUI.Text = text;
         }
         public void SetExpression(string text)
         {
@@ -28,6 +28,22 @@ namespace CalculatorAssignment4._1._2
         public UIDisplay()
         {
             InitializeComponent();
+        }
+
+        private void InputUI_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            char c = e.KeyChar;
+
+            //validating with bools if input is valid
+            bool isDigit = char.IsDigit(c);
+            bool isDecimal = c == '.';
+            bool isOperator = c == '+' || c == '=' || c == '*' || c == '/' || c == 'x' || c == '÷';
+            
+            //this will handle the back space and arrows for moving ??maybe
+            bool isControl = char.IsControl(c);
+
+            if(!isDigit && !isDecimal && !isOperator && !isControl)
+                e.Handled = true;
         }
 
 

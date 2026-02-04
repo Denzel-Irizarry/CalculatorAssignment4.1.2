@@ -5,16 +5,26 @@ using System.Text;
 
 namespace CalculatorAssignment4._1._2
 {
-    public class MathClass
+    internal interface IMath
+    {
+        double Addition(double x, double y);
+        double Subtraction(double x, double y);
+        double Multiplication(double x, double y);
+        double Division(double x, double y);
+        double Reciprocal(double x);
+        double Squared(double x);
+        double SquareRoot(double x);
+        double Percentage(double x,double y);
+
+    }
+    public class MathClass: IMath
     {   
         public double Addition(double num1, double num2) {return num1 + num2; }
         public double Subtraction(double num1, double num2) { return num1 - num2; }
         public double Multiplication(double num1, double num2) { return num1 * num2; }
         public double Division(double dividend, double divisor)
         {
-            if(dividend == 0 && divisor != 0)
-                return 0;
-            else if(divisor == 0)
+            if(divisor == 0)
             {
                 MessageBox.Show("Cannot divide by zero", "Undefined Number");
                 return 0;
@@ -32,7 +42,7 @@ namespace CalculatorAssignment4._1._2
                 return 0;
             }
             else
-                return Math.ReciprocalEstimate(num1);
+                return 1/ num1;
         }
 
         //for squared button
@@ -59,7 +69,7 @@ namespace CalculatorAssignment4._1._2
         }
 
         //clear button
-        public int ClearDisplay() { return 0; }
+        //public int ClearDisplay() { return 0; }
 
     }
     

@@ -2,23 +2,26 @@ namespace CalculatorAssignment4._1._2
 {
     public partial class Form1 : Form
     {
-        //bring the UI and the calcontrol to form1
-        private UIDisplay _display;
-        private StandardCalcControl _standardCalc;
+        //instantiate vars for different panels/displays
+        private UIDisplay display;
+        private StandardCalcControl standardCalc;
+        private Length lengthControl;
+        private Temperature tempControls;
+
 
         public Form1()
         {
             InitializeComponent();
 
             //instantiate the variables to load with form1
-            _display = new UIDisplay();
-            _standardCalc = new StandardCalcControl();
+            display = new UIDisplay();
+            standardCalc = new StandardCalcControl();
 
             //pass the instantiated variables to the method
-            LoadMode(_standardCalc);
-            LoadModeUI(_display);
+            LoadMode(standardCalc);
+            LoadModeUI(display);
 
-            _standardCalc.InputChanged += (_, text) => _display.SetInput(text);
+            standardCalc.InputChanged += (_, text) => display.SetInput(text);
         }
         private void LoadModeUI(UserControl diplayUI)
         {
